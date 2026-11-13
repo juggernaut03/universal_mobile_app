@@ -270,6 +270,14 @@ class AuthService {
   // upkeep goes to FcmTokenService, which has the auth manager injected and can
   // answer both.
 
+  /// Permanently deletes the signed-in user's account and personal data on
+  /// the server (Apple Guideline 5.1.1(v) requires this to be reachable from
+  /// inside the app, not just a local sign-out).
+  Future<void> deleteAccount() async {
+    _logger.log('Deleting account');
+    await _apiClient.deleteWithAuth(ApiConstants.authDeleteAccount);
+  }
+
   /// Logout user - DEPRECATED: Use CentralizedAuthManager instead
   /// This method now only clears legacy storage
   Future<void> logout() async {

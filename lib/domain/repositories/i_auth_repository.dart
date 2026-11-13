@@ -34,6 +34,13 @@ abstract interface class IAuthRepository {
   /// Clears the session and all derived local state.
   Future<Result<void>> signOut();
 
+  /// Permanently deletes the signed-in user's account and personal data on
+  /// the server, then clears the local session. Yields `Err(AuthFailure)` if
+  /// the server call fails — the local session is left intact in that case,
+  /// since reporting "deleted" while the account still exists server-side
+  /// would be worse than leaving the user signed in to retry.
+  Future<Result<void>> deleteAccount();
+
   /// Emits whenever sign-in state changes, so widgets react without polling.
   Stream<bool> get signedInChanges;
 }

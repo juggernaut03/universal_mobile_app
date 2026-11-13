@@ -33,6 +33,7 @@ class ApiConstants {
   static const String authLogout = '$baseUrl/auth/logout';
   static const String authRefreshToken = '$baseUrl/auth/refresh-token';
   static const String authSaveFcmToken = '$baseUrl/auth/save-fcm-token';
+  static const String authDeleteAccount = '$baseUrl/auth/account';
 
   // ---- Location & stores ----
   static const String checkPincode = '$baseUrl/pincodes/check-availability';

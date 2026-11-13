@@ -8,6 +8,7 @@ import 'package:patelmart/presentation/providers/auth_providers.dart';
 import 'package:patelmart/presentation/providers/cart_provider.dart';
 import 'package:patelmart/presentation/providers/location_provider.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/result/result.dart';
 import '../providers/app_shell_providers.dart';
 import 'confirmation_dialog.dart';
 
@@ -335,17 +336,25 @@ class _DrawerItemTile extends ConsumerWidget {
     );
     if (confirmed != true || !context.mounted) return;
 
-    // Perform sign out logic (same as account screen)
-    await ref.read(logoutProvider)();
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('You have been signed out'),
-          backgroundColor: Colors.green,
-        ),
-      );
-      // After logout, navigate to home screen
-      context.pushReplacement('/home');
+    final result = await ref.read(deleteAccountProvider)();
+    if (!context.mounted) return;
+
+    switch (result) {
+      case Ok<void>():
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Your account has been deleted'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        context.pushReplacement('/home');
+      case Err<void>(:final failure):
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(failure.userMessage),
+            backgroundColor: Colors.red,
+          ),
+        );
     }
   }
 

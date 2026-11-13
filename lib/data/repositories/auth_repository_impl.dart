@@ -138,6 +138,19 @@ final class AuthRepositoryImpl implements IAuthRepository, ITokenStore {
   }
 
   @override
+  Future<Result<void>> deleteAccount() {
+    return guard(() async {
+      // Deliberately not wrapped together with the local clear below: if the
+      // server call throws, guard() must map that failure without having
+      // already torn down a session that still exists server-side.
+      await _authService.deleteAccount();
+      await _authManager.logout();
+      await _authService.logout();
+      _logger.log('Account deleted');
+    });
+  }
+
+  @override
   Stream<bool> get signedInChanges => _authManager.loginStatusStream;
 
   // ---- ITokenStore ----

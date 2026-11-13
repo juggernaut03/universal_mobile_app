@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repositories/auth_repository_impl.dart';
 import '../domain/repositories/i_auth_repository.dart';
+import '../domain/usecases/auth/delete_account.dart';
 import '../domain/usecases/auth/get_current_session.dart';
 import '../domain/usecases/auth/request_otp.dart';
 import '../domain/usecases/auth/sign_out.dart';
@@ -56,6 +57,10 @@ final verifyOtpUseCaseProvider =
 
 final signOutUseCaseProvider =
     Provider<SignOut>((ref) => SignOut(ref.watch(authRepositoryProvider)));
+
+final deleteAccountUseCaseProvider = Provider<DeleteAccount>(
+  (ref) => DeleteAccount(ref.watch(authRepositoryProvider)),
+);
 
 final getCurrentSessionUseCaseProvider = Provider<GetCurrentSession>(
   (ref) => GetCurrentSession(ref.watch(authRepositoryProvider)),

@@ -66,6 +66,23 @@ final logoutProvider = Provider((ref) {
   };
 });
 
+// Deletes the account server-side, then applies the same local-state clear
+// as logoutProvider on success. Returns the Result so the caller can show an
+// error instead of proceeding as if the account were gone when it is not.
+final deleteAccountProvider = Provider((ref) {
+  return () async {
+    final result = await ref.read(deleteAccountUseCaseProvider)(const NoParams());
+
+    if (result.isOk) {
+      ref.read(loginStateProvider.notifier).state = LoginState.initial;
+      ref.invalidate(userProfileProvider);
+      ref.invalidate(isLoggedInProvider);
+    }
+
+    return result;
+  };
+});
+
 // ========== FCM TOKEN PROVIDERS ==========
 //
 // These read FcmTokenService, not AuthService. AuthService's FCM methods were

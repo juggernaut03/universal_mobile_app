@@ -5,6 +5,7 @@ import '../../../core/utils/input_formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/result/result.dart';
 import '../../providers/auth_providers.dart';
 import '../../../di/repository_providers.dart';
 import '../../../di/infrastructure_providers.dart';
@@ -326,36 +327,27 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen> {
   }
 
   Future<void> _deleteAccount() async {
-    try {
-      final logger = ref.read(loggerProvider);
-      logger.log('Deleting user account...');
+    final logger = ref.read(loggerProvider);
+    logger.log('Deleting user account...');
 
-      // Show loading indicator
-      ref.read(profileEditingProvider.notifier).state = ref
-          .read(profileEditingProvider)
-          .copyWith(isLoading: true);
+    // Show loading indicator
+    ref.read(profileEditingProvider.notifier).state =
+        ref.read(profileEditingProvider).copyWith(isLoading: true);
 
-      // For demo, simulate network delay
-      await Future.delayed(const Duration(seconds: 1));
+    final result = await ref.read(deleteAccountProvider)();
 
-      // Note: CentralizedAuthManager clears cache automatically on logout
-      // No manual cache clearing needed
-
-      // Logout the user
-      await ref.read(logoutProvider)();
-
-      // Navigate to login screen
-      if (mounted) {
+    switch (result) {
+      case Ok<void>():
         logger.log('Account deleted, navigating to login');
-        context.go('/auth/login');
-      }
-    } catch (e) {
-      ref.read(loggerProvider).error('Error deleting account: $e');
-
-      // Update state with error
-      ref.read(profileEditingProvider.notifier).state = ref
-          .read(profileEditingProvider)
-          .copyWith(isLoading: false, errorMessage: 'Failed to delete account');
+        ref.read(profileEditingProvider.notifier).state = ref
+            .read(profileEditingProvider)
+            .copyWith(isLoading: false);
+        if (mounted) context.go('/auth/login');
+      case Err<void>(:final failure):
+        logger.error('Error deleting account: ${failure.message}');
+        ref.read(profileEditingProvider.notifier).state = ref
+            .read(profileEditingProvider)
+            .copyWith(isLoading: false, errorMessage: failure.userMessage);
     }
   }
 
