@@ -70,15 +70,35 @@ class PromotionalBanner {
 /// it matched none of the routing checks, and tapping the banner silently
 /// did nothing. This is the fix, factored out once so it can't drift between
 /// the two call sites (the legacy /api/banners path and the home feed path).
-String buildBannerRedirectLink(String actionType, String actionValue) {
-  if (actionValue.isEmpty) return '';
+String buildBannerRedirectLink(
+  String actionType,
+  String actionValue, {
+  List<String> values = const [],
+}) {
+  // Multiple ids route to a list screen; 0-1 falls through to the original
+  // single-target behavior unchanged, using `values.first` when `value`
+  // itself was never set (a banner saved with only the array).
+  final effectiveValue = actionValue.isNotEmpty
+      ? actionValue
+      : (values.isNotEmpty ? values.first : '');
+
+  if (values.length > 1) {
+    switch (actionType) {
+      case 'product':
+        return 'product_details_multi/${values.join(',')}';
+      case 'category':
+        return 'category_ids_multi/${values.join(',')}';
+    }
+  }
+
+  if (effectiveValue.isEmpty) return '';
   switch (actionType) {
     case 'product':
-      return 'product_details/$actionValue';
+      return 'product_details/$effectiveValue';
     case 'category':
-      return '?category_id=$actionValue';
+      return '?category_id=$effectiveValue';
     case 'url':
-      return actionValue;
+      return effectiveValue;
     default:
       return '';
   }
@@ -258,12 +278,16 @@ class BannerService {
           }
         }
         final action = b['action'] is Map ? b['action'] as Map : {};
+        final actionValues = (action['values'] is List)
+            ? (action['values'] as List).map((v) => v.toString()).toList()
+            : const <String>[];
 
         result.add({
           '_id': (b['id'] ?? '').toString(),
           'redirect_link': buildBannerRedirectLink(
             (action['type'] ?? 'none').toString(),
             (action['value'] ?? '').toString(),
+            values: actionValues,
           ),
           'banner_img': imageUrl,
           'is_active': b['is_active'] == false ? 'Disabled' : 'Enabled',

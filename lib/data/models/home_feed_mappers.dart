@@ -132,9 +132,13 @@ extension HomeSectionPromoMapper on HomeSection {
       // functions actually parse); an advertisement already carries a
       // pre-formatted flat `redirect_url` string.
       final action = _map(item['action']);
+      final actionValues = (action['values'] is List)
+          ? (action['values'] as List).map(_str).toList()
+          : const <String>[];
       final actionRedirect = buildBannerRedirectLink(
         _str(action['type']).isEmpty ? 'none' : _str(action['type']),
         _str(action['value']),
+        values: actionValues,
       );
       final redirect =
           actionRedirect.isNotEmpty ? actionRedirect : _str(item['redirect_url']);

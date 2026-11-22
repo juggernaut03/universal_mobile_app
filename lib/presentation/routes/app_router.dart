@@ -36,6 +36,8 @@ import '../features/location/outlet_selection_screen.dart';
 import '../features/location/pincode_selection_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/product/single_product_screen.dart';
+import '../features/banner_targets/multi_product_screen.dart';
+import '../features/banner_targets/multi_category_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/store/store_info_screen.dart';
 import '../features/subcategory/subcategory_screen.dart';
@@ -331,6 +333,32 @@ final routerProvider = Provider<GoRouter>((ref) {
             pCode: pCode,
             storeCode: storeCode,
           );
+        },
+      ),
+      // Multi-product banner target — comma-joined product codes
+      GoRoute(
+        path: '/banner/products/:codes',
+        name: 'bannerMultiProduct',
+        builder: (context, state) {
+          final codes = (state.pathParameters['codes'] ?? '')
+              .split(',')
+              .map((c) => c.trim())
+              .where((c) => c.isNotEmpty)
+              .toList();
+          return MultiProductBannerScreen(pCodes: codes);
+        },
+      ),
+      // Multi-category banner target — comma-joined category ids
+      GoRoute(
+        path: '/banner/categories/:ids',
+        name: 'bannerMultiCategory',
+        builder: (context, state) {
+          final ids = (state.pathParameters['ids'] ?? '')
+              .split(',')
+              .map((c) => c.trim())
+              .where((c) => c.isNotEmpty)
+              .toList();
+          return MultiCategoryBannerScreen(categoryIds: ids);
         },
       ),
       // Profile route

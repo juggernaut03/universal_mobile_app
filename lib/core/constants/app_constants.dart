@@ -43,6 +43,7 @@ class ApiConstants {
   // ---- Catalog ----
   static const String getActiveDepartmentList = '$baseUrl/departments/by-store';
   static const String getActiveCategoriesList = '$baseUrl/categories/get-categories';
+  static const String getCategoriesByIds = '$baseUrl/categories/get-by-ids';
   static const String getSubcategoriesList = '$baseUrl/subcategories/get-subcategories';
   static const String getProducts = '$baseUrl/products/get-products';
   static const String productDetails = '$baseUrl/products/productdetails';

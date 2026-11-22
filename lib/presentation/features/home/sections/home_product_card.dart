@@ -347,6 +347,16 @@ Color? homeSectionBackground(String hex) {
 Future<void> openBannerTarget(BuildContext context, String target) async {
   if (target.isEmpty) return;
 
+  if (target.startsWith('product_details_multi/')) {
+    context.push('/banner/products/${target.replaceFirst('product_details_multi/', '')}');
+    return;
+  }
+
+  if (target.startsWith('category_ids_multi/')) {
+    context.push('/banner/categories/${target.replaceFirst('category_ids_multi/', '')}');
+    return;
+  }
+
   if (target.startsWith('product_details/')) {
     context.push('/product/${target.replaceFirst('product_details/', '')}');
     return;

@@ -146,6 +146,32 @@ class CategoryRepository {
     }
   }
 
+  /// Categories by `idcategory_master`, regardless of department — backs a
+  /// multi-category banner action, where the admin panel picks categories
+  /// across departments and the app only has their bare ids.
+  Future<List<CategoryModel>> getCategoriesByIds(
+    List<String> categoryIds,
+    String storeCode,
+  ) async {
+    if (categoryIds.isEmpty) return [];
+    try {
+      final response = await _apiClient.post(
+        ApiConstants.getCategoriesByIds,
+        body: {
+          'idcategory_master': categoryIds,
+          'store_code': storeCode,
+        },
+      );
+
+      final List<dynamic> catData =
+          response is Map ? (response['data'] as List? ?? []) : (response as List);
+      return catData.map((item) => CategoryModel.fromJson(item)).toList();
+    } catch (e) {
+      _logger.error('Error fetching categories by ids: $e');
+      return [];
+    }
+  }
+
   // Pre-cache department images in the background
   Future<void> _preCacheDepartmentImages(List<DepartmentModel> departments) async {
     for (final department in departments) {

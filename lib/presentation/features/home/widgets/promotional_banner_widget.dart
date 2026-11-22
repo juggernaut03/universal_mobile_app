@@ -605,7 +605,13 @@ Widget _buildFullWidthBannerCarousel(BuildContext context, List<PromotionalBanne
       logger.log('Banner tapped, redirecting to: $redirectLink');
 
       // Handle different types of redirections
-      if (redirectLink.startsWith('product_details/')) {
+      if (redirectLink.startsWith('product_details_multi/')) {
+        final codes = redirectLink.replaceFirst('product_details_multi/', '');
+        context.push('/banner/products/$codes');
+      } else if (redirectLink.startsWith('category_ids_multi/')) {
+        final ids = redirectLink.replaceFirst('category_ids_multi/', '');
+        context.push('/banner/categories/$ids');
+      } else if (redirectLink.startsWith('product_details/')) {
         final productId = redirectLink.replaceFirst('product_details/', '');
         context.push('/product/$productId');
       } else if (redirectLink.startsWith('/')) {
