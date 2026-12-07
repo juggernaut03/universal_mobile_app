@@ -1,0 +1,23 @@
+name: food_module
+description: Food ordering vertical for the Universal app (restaurants, menus, add-ons, food cart).
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.7.2
+
+# Versions match the host app's pubspec so both resolve to the same packages.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  go_router: ^15.1.1
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

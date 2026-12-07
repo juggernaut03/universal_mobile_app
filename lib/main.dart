@@ -29,6 +29,8 @@ import 'presentation/providers/favorites_provider.dart';
 import 'facebook_pixel/facebook_pixel_integration.dart';
 import 'di/service_providers.dart';
 import 'di/infrastructure_providers.dart';
+import 'di/food_host.dart';
+import 'package:food_module/food_module.dart' show foodHostProvider;
 import 'domain/repositories/i_notification_service.dart';
 import 'presentation/providers/app_shell_providers.dart';
 // PRODUCT CACHE IMPORTS
@@ -200,6 +202,9 @@ void main() async {
           sharedPreferencesProvider.overrideWithValue(sharedPreferences),
           loggerProvider.overrideWithValue(logger),
           backButtonHandlerProvider.overrideWithValue(BackButtonHandler(logger: logger)),
+          // Food vertical: the module reaches the app only through this.
+          foodHostProvider.overrideWith((ref) => AppFoodHost(ref)),
+          foodOutletOverride,
         ],
         child: Consumer(
           builder: (context, ref, child) {

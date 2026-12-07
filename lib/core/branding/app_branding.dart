@@ -97,6 +97,21 @@ class AppBranding {
   /// keeps the previous behaviour exactly.
   bool homeFeedEnabled = false;
 
+  // ---- Business type (admin panel: App Config > Business Setup) ----
+
+  /// 'retail' | 'food' | 'hybrid'. Empty or unknown means 'retail', so every
+  /// tenant configured before the food vertical existed is unaffected. Only
+  /// consulted when the build has the food module compiled in — see
+  /// core/config/food_feature.dart.
+  String businessType = 'retail';
+
+  /// Hybrid only: which side the app opens on, 'retail' or 'food'.
+  String defaultVertical = 'retail';
+
+  /// Labels for the Grocery | Food switcher.
+  String verticalRetailLabel = 'Grocery';
+  String verticalFoodLabel = 'Food';
+
   /// Minimum time the splash is held, even when startup finishes sooner.
   Duration splashMinimumDuration =
       const Duration(milliseconds: _defSplashDurationMs);
@@ -155,6 +170,16 @@ class AppBranding {
     b.googleMapsApiKey = (config['google_maps_api_key'] ?? '').toString().trim();
     b.homeFeedEnabled =
         (config['home_feed_enabled'] ?? '').toString().trim() == 'true';
+
+    const businessTypes = ['retail', 'food', 'hybrid'];
+    final businessType = (config['business_type'] ?? '').toString().trim();
+    b.businessType = businessTypes.contains(businessType) ? businessType : 'retail';
+    b.defaultVertical =
+        (config['default_vertical'] ?? '').toString().trim() == 'food' ? 'food' : 'retail';
+    final retailLabel = (config['vertical_retail_label'] ?? '').toString().trim();
+    final foodLabel = (config['vertical_food_label'] ?? '').toString().trim();
+    b.verticalRetailLabel = retailLabel.isNotEmpty ? retailLabel : 'Grocery';
+    b.verticalFoodLabel = foodLabel.isNotEmpty ? foodLabel : 'Food';
 
     final name = (config['app_name'] ?? '').toString().trim();
     b.appName = name.isNotEmpty

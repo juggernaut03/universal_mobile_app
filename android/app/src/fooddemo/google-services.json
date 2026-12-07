@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "325391080565",
+    "project_id": "shalvi-retail-notifications",
+    "storage_bucket": "shalvi-retail-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:325391080565:android:1184a14712c76d5c21ec3c",
+        "android_client_info": {
+          "package_name": "com.shalvifood.androidapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpA79i4-JLOmWYePsJlcnyTFBmERSB6xE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -144,6 +144,18 @@ android {
             signingConfig = signingConfigs.findByName("demo") ?: signingConfigs.getByName("debug")
             manifestPlaceholders["appLinkPathPrefix"] = "/RET0001"
         }
+        // Internal food-vertical demo (FOOD0001, business_type food), built
+        // with dart_defines/fooddemo_dev.json which sets FOOD_ENABLED=true.
+        // Own applicationId so it installs alongside the retail apps.
+        // Debug-signed; google-services.json reuses the demo Firebase
+        // project, so push notifications don't work on this flavor.
+        create("fooddemo") {
+            dimension = "tenant"
+            applicationId = "com.shalvifood.androidapp"
+            resValue("string", "app_name", "Food Demo")
+            signingConfig = signingConfigs.getByName("debug")
+            manifestPlaceholders["appLinkPathPrefix"] = "/FOOD0001"
+        }
     }
 
     buildTypes {

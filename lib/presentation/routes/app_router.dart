@@ -23,6 +23,7 @@ import 'package:patelmart/presentation/features/orders/order_detail_screen.dart'
 import 'package:patelmart/presentation/features/orders/reorder_screen.dart';
 import 'package:patelmart/presentation/features/search/search_screen.dart';
 import '../features/account/account_screen.dart';
+import '../features/account/food_account_screen.dart';
 import '../features/account/address_book_screen.dart';
 import '../features/account/my_profile_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -50,6 +51,8 @@ import '../features/support/faq_screen.dart';
 import '../features/support/help_support_screen.dart';
 import '../features/support/refund_tnc_screen.dart';
 import 'route_names.dart';
+import 'package:food_module/food_module.dart' show foodRoutes;
+import '../../core/config/food_feature.dart';
 
 // Import for navigatorKey
 import '../../main.dart';
@@ -93,7 +96,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         } else if (launchState == AppLaunchState.readyToLaunch || 
                   launchState == AppLaunchState.subsequentLaunch) {
           logger.log('Redirecting to home from splash (ready/subsequent)');
-          return '/home';
+          // '/home' for every retail tenant; '/food' only for food tenants
+          // in a build with the food module enabled.
+          return FoodFeature.homePath;
         }
       }
 
@@ -104,6 +109,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           return '/';
         }
         return null; // Stay on splash
+      }
+
+      // A food-only tenant has no grocery side: its home and every
+      // grocery-only page (categories, products, grocery cart, reorder...)
+      // go to the food menu. Never true for retail tenants.
+      if (FoodFeature.isFoodOnly &&
+          _isGroceryOnlyPath(path) &&
+          (launchState == AppLaunchState.readyToLaunch || launchState == AppLaunchState.subsequentLaunch)) {
+        logger.log('Redirecting grocery route $path to /food (food-only tenant)');
+        return '/food';
       }
 
       // Don't redirect for these screens when in ready state
@@ -159,7 +174,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path == '/pincode-selection' || 
                 (path == '/outlet-selection' && path != state.matchedLocation)) {
               logger.log('Redirecting to home from $path (ready to launch)');
-              return '/home';
+              return FoodFeature.homePath;
             }
             break;
             
@@ -226,6 +241,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: RouteNames.home,
         builder: (context, state) => const HomeScreen(),
       ),
+      // Food vertical screens (/food, /food/restaurant/:storeCode,
+      // /food/cart). Not registered at all unless the build enables food.
+      if (FoodFeature.compiledIn) ...foodRoutes(),
       GoRoute(
         path: '/location-change',
         name: RouteNames.locationChange,
@@ -239,7 +257,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/account',
         name: RouteNames.account,
-        builder: (context, state) => const AccountScreen(),
+        builder: (context, state) =>
+            FoodFeature.isFoodOnly ? const FoodAccountScreen() : const AccountScreen(),
         // redirect: (context, state) async {
         //   // Check if user is logged in
         //   final container = ProviderScope.containerOf(context);
@@ -704,4 +723,13 @@ extension GoRouterExtensions on GoRouter {
       ),
     );
   }
+}
+
+/// Pages that exist only for grocery (retail) tenants. Food-only tenants are
+/// redirected away from them; account, orders, addresses, auth, policies and
+/// location pages stay shared.
+bool _isGroceryOnlyPath(String path) {
+  const exact = {'/home', '/category', '/cart', '/checkout', '/checkout-flow', '/reorder', '/favorites', '/savings', '/search'};
+  const prefixes = ['/subcategory/', '/product/', '/banner/', '/best-seller/'];
+  return exact.contains(path) || prefixes.any(path.startsWith);
 }

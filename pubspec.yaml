@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 4.0.14+6
+version: 4.0.14+7
 
 environment:
   sdk: ^3.7.2
@@ -30,6 +30,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # Food vertical (super-app). Lives in this repo; only reachable when the
+  # build sets --dart-define=FOOD_ENABLED=true. See lib/core/config/food_feature.dart.
+  food_module:
+    path: packages/food_module
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

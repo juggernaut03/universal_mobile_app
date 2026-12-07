@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:food_module/food_module.dart' show VerticalSwitcher;
+import '../../../core/config/food_feature.dart';
+import '../../../core/branding/app_branding.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -657,6 +660,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     ],
                   ),
                   
+                  // Grocery | Food switcher. Only for hybrid tenants in a
+                  // build with the food module; absent for every retail app.
+                  if (FoodFeature.isHybrid)
+                    SliverToBoxAdapter(
+                      child: Container(
+                        color: AppColors.primary,
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        child: VerticalSwitcher(
+                          retailLabel: AppBranding.instance.verticalRetailLabel,
+                          foodLabel: AppBranding.instance.verticalFoodLabel,
+                          foodSelected: false,
+                          onDark: true,
+                          onRetail: () {},
+                          onFood: () => context.go('/food'),
+                        ),
+                      ),
+                    ),
+
                   // Header section (pincode display)
                   SliverToBoxAdapter(
                     child: Consumer(
