@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "247116284361",
+    "project_id": "avanti-low-price",
+    "storage_bucket": "avanti-low-price.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247116284361:android:40d8847befb0fcc64d6818",
+        "android_client_info": {
+          "package_name": "com.avantilowprice.androidapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyIN2ShUzR14ZPo5dbgUJ8Y7jNfTjMtf8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

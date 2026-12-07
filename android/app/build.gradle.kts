@@ -21,6 +21,7 @@ val flavorKeystoreFiles = mapOf(
     "sansarpariwar" to "key.sansarpariwar.properties",
     "shreemegamart" to "key.shreemegamart.properties",
     "demo" to "key.demo.properties",
+    "avantilowprice" to "key.avantilowprice.properties",
 )
 
 plugins {
@@ -143,6 +144,18 @@ android {
             resValue("string", "app_name", "Demo Store")
             signingConfig = signingConfigs.findByName("demo") ?: signingConfigs.getByName("debug")
             manifestPlaceholders["appLinkPathPrefix"] = "/RET0001"
+        }
+        // Avanti Low Price (RET6585), onboarded 2026-11-29. Real release
+        // keystore (key.avantilowprice.properties) and real
+        // google-services.json (avanti-low-price Firebase project) — see
+        // src/avantilowprice/README.md for the service-account JSON step
+        // push notifications still need.
+        create("avantilowprice") {
+            dimension = "tenant"
+            applicationId = "com.avantilowprice.androidapp"
+            resValue("string", "app_name", "Avanti Low Price")
+            signingConfig = signingConfigs.findByName("avantilowprice") ?: signingConfigs.getByName("debug")
+            manifestPlaceholders["appLinkPathPrefix"] = "/RET6585"
         }
     }
 
