@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "685925986213",
+    "project_id": "aayushi-super-shoppy",
+    "storage_bucket": "aayushi-super-shoppy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:685925986213:android:cb97e0b4e27837f762424c",
+        "android_client_info": {
+          "package_name": "com.aayushi.androidapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4FC5HuQhbn4piXnGNput_8OCLZ2PS3Nc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -22,6 +22,7 @@ val flavorKeystoreFiles = mapOf(
     "shreemegamart" to "key.shreemegamart.properties",
     "demo" to "key.demo.properties",
     "avantilowprice" to "key.avantilowprice.properties",
+    "aayushi" to "key.aayushi.properties",
 )
 
 plugins {
@@ -156,6 +157,19 @@ android {
             resValue("string", "app_name", "Avanti Low Price")
             signingConfig = signingConfigs.findByName("avantilowprice") ?: signingConfigs.getByName("debug")
             manifestPlaceholders["appLinkPathPrefix"] = "/RET6585"
+        }
+        // Aayushi Super Shoppy (RET4782), onboarded 2026-12-07. Client's own
+        // release keystore (key.aayushi.properties) and real
+        // google-services.json (aayushi-super-shoppy Firebase project) — see
+        // src/aayushi/README.md for the service-account JSON step push
+        // notifications still need. Project.status is 'inactive' in
+        // Universal_Control (see scripts/seed_projects.js) — not live yet.
+        create("aayushi") {
+            dimension = "tenant"
+            applicationId = "com.aayushi.androidapp"
+            resValue("string", "app_name", "Aayushi Super Shoppy")
+            signingConfig = signingConfigs.findByName("aayushi") ?: signingConfigs.getByName("debug")
+            manifestPlaceholders["appLinkPathPrefix"] = "/RET4782"
         }
     }
 

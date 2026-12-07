@@ -17,7 +17,7 @@ usage() {
   cat <<'EOF'
 Usage: build_tenant.sh <tenant> <platform> [version]
 
-Tenants:  myneedmart | pagariya | grahakpeth | sansarpariwar | shreemegamart | avantilowprice
+Tenants:  myneedmart | pagariya | grahakpeth | sansarpariwar | shreemegamart | avantilowprice | aayushi
 Platforms: apk | appbundle | ipa
 Version:  optional CFBundleShortVersionString / versionName (e.g. 4.0.14)
 
@@ -34,7 +34,7 @@ TENANT="$1"
 PLATFORM="$2"
 VERSION="${3:-}"
 
-VALID_TENANTS=(myneedmart pagariya grahakpeth sansarpariwar shreemegamart avantilowprice)
+VALID_TENANTS=(myneedmart pagariya grahakpeth sansarpariwar shreemegamart avantilowprice aayushi)
 VALID_PLATFORMS=(apk appbundle ipa)
 
 if [[ ! " ${VALID_TENANTS[*]} " =~ " ${TENANT} " ]]; then
